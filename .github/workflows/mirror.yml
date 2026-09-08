@@ -1,0 +1,13 @@
+name: Sync with upstream
+on:
+  schedule:
+    - cron: "7 * * * *"
+  push:
+  workflow_dispatch:
+
+jobs:
+  sync-mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update mirror
+        uses: projg2/crate-dist-mirror-action@v2
